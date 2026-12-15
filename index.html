@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無料リスク診断｜『仕事のミスは、この思考で9割防げる』読者特典</title>
+<meta name="description" content="書籍『仕事のミスは、この思考で9割防げる』読者特典。3分以内で、あなたの仕事のクセに名前をつける簡易リスク診断。">
+<!-- ★テスト公開用：検索エンジンに載せない指定。本番公開（8/21）の前に、この1行を削除してください。 -->
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     カラー・タイポ設定（デザイントークン）
+     ========================================================= */
+  :root{
+    --ink:#1E2E3E;        /* 本文・見出し（ネイビー） */
+    --ink-soft:#3A4A5A;   /* 補助本文 */
+    --slate:#5A6B7B;      /* ラベル・注記 */
+    --paper:#F5F8FC;      /* 背景（クールな紙） */
+    --card:#FFFFFF;       /* カード面 */
+    --accent:#1D6DAD;     /* アクセント（ブルー＝“名前をつける”） */
+    --accent-soft:#5AA0D6;
+    --accent-bg:#E9F2FA;  /* アクセントの薄い面 */
+    --line:#DBE5EF;       /* 罫線 */
+    --line-strong:#C3D2E0;
+    --focus:#2C6E9B;      /* フォーカスリング */
+    --shadow:0 1px 2px rgba(20,45,75,.05), 0 12px 32px rgba(20,45,75,.09);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Noto Sans JP", system-ui, -apple-system, sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    font-size:16px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    /* 紙のかすかな質感 */
+    background-image:radial-gradient(circle at 18% 12%, rgba(29,109,173,.06), transparent 42%),
+                     radial-gradient(circle at 84% 88%, rgba(30,46,62,.04), transparent 46%);
+  }
+  .wrap{
+    max-width:620px;
+    margin:0 auto;
+    padding:24px 18px 64px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ヘッダー（書籍名） */
+  .masthead{
+    text-align:center;
+    padding:6px 0 18px;
+  }
+  .masthead .kicker{
+    font-size:16px;
+    letter-spacing:.14em;
+    color:var(--accent);
+    font-weight:700;
+  }
+  .masthead .book{
+    font-size:16px;
+    color:var(--slate);
+    margin-top:4px;
+  }
+
+  /* カード共通 */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:26px 22px;
+  }
+
+  /* スクリーン切替 */
+  .screen{display:none; animation:rise .45s cubic-bezier(.2,.7,.2,1) both;}
+  .screen.active{display:block;}
+  @keyframes rise{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+
+  /* ---- イントロ ---- */
+  .intro-eyebrow{
+    display:inline-block;
+    font-size:16px; font-weight:700; letter-spacing:.08em;
+    color:var(--accent);
+    background:var(--accent-bg);
+    border-radius:999px;
+    padding:5px 13px;
+    margin-bottom:16px;
+  }
+  h1{
+    font-size:27px; line-height:1.5; font-weight:900;
+    margin:0 0 8px; letter-spacing:.01em;
+  }
+  h1 .accent{color:var(--accent);}
+  .lead{font-size:16px; color:var(--ink-soft); margin:12px 0 0;}
+  .meta-row{
+    display:flex; gap:10px; flex-wrap:wrap;
+    margin:20px 0 4px;
+  }
+  .chip{
+    font-size:16px; font-weight:700; color:var(--ink-soft);
+    background:var(--paper);
+    border:1px solid var(--line-strong);
+    border-radius:999px; padding:7px 13px;
+  }
+  .note{
+    font-size:16px; color:var(--slate); line-height:1.7;
+    margin-top:20px; padding-top:16px; border-top:1px dashed var(--line-strong);
+  }
+
+  /* ボタン */
+  .btn{
+    -webkit-appearance:none; appearance:none;
+    font-family:inherit; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    width:100%;
+    font-size:16px; font-weight:700;
+    padding:16px 20px;
+    border-radius:12px;
+    border:1px solid transparent;
+    transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary{
+    background:var(--ink); color:#fff;
+    box-shadow:0 8px 20px rgba(20,45,75,.22);
+  }
+  .btn-primary:hover{transform:translateY(-1px);}
+  .btn-primary:active{transform:translateY(0);}
+  .btn-ghost{
+    background:transparent; color:var(--ink-soft);
+    border:1px solid var(--line-strong); font-size:16px; padding:13px 18px;
+  }
+  .btn-ghost:hover{background:#fff;}
+  .btn-accent{
+    background:var(--accent); color:#fff;
+    box-shadow:0 8px 20px rgba(29,109,173,.28);
+  }
+  .btn-accent:hover{transform:translateY(-1px);}
+  .btn:focus-visible, a:focus-visible, input:focus-visible, .option:focus-visible{
+    outline:3px solid var(--focus); outline-offset:2px;
+  }
+  .cta-start{margin-top:26px;}
+
+  /* ---- 質問 ---- */
+  .progress{
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:20px;
+  }
+  .steps{display:flex; gap:6px;}
+  .dot{
+    width:26px; height:5px; border-radius:999px; background:var(--line-strong);
+    transition:background .3s ease;
+  }
+  .dot.on{background:var(--accent);}
+  .step-label{font-size:16px; font-weight:700; color:var(--slate); letter-spacing:.06em;}
+
+  .q-index{
+    font-size:16px; font-weight:700; letter-spacing:.12em;
+    color:var(--accent); margin-bottom:8px;
+  }
+  .q-text{
+    font-size:19px; line-height:1.6; font-weight:700;
+    margin:0 0 22px;
+  }
+  .options{display:flex; flex-direction:column; gap:12px;}
+  .option{
+    -webkit-appearance:none; appearance:none;
+    font-family:inherit; text-align:left; cursor:pointer;
+    background:var(--card);
+    border:1.5px solid var(--line-strong);
+    border-radius:14px;
+    padding:17px 18px 17px 52px;
+    position:relative;
+    font-size:16px; line-height:1.65; color:var(--ink);
+    transition:border-color .18s ease, background .18s ease, transform .1s ease;
+  }
+  .option:hover{border-color:var(--accent-soft); background:#F4F9FD;}
+  .option:active{transform:scale(.995);}
+  .option .mark{
+    position:absolute; left:16px; top:50%; transform:translateY(-50%);
+    width:24px; height:24px; border-radius:50%;
+    border:1.5px solid var(--line-strong);
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px; font-weight:700; color:var(--slate);
+    background:var(--paper);
+  }
+  .option:hover .mark{border-color:var(--accent); color:var(--accent);}
+  .back-row{margin-top:22px;}
+  .back-btn{
+    background:none; border:none; font-family:inherit; cursor:pointer;
+    color:var(--slate); font-size:16px; font-weight:700;
+    padding:6px 2px;
+  }
+  .back-btn:hover{color:var(--ink);}
+
+  /* ---- メール取得（同意）---- */
+  .gate-eyebrow{font-size:16px; font-weight:700; letter-spacing:.1em; color:var(--accent); margin-bottom:8px;}
+  .gate-title{font-size:20px; font-weight:900; margin:0 0 8px;}
+  .gate-lead{font-size:16px; color:var(--ink-soft); margin:0 0 20px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:16px; font-weight:700; color:var(--slate); margin-bottom:6px;}
+  .field input[type="email"]{
+    width:100%; font-family:inherit; font-size:16px; color:var(--ink);
+    padding:14px 15px; border:1.5px solid var(--line-strong); border-radius:12px;
+    background:#fff;
+  }
+  .consent{
+    display:flex; gap:11px; align-items:flex-start;
+    background:var(--paper); border:1px solid var(--line);
+    border-radius:12px; padding:14px 15px; margin-bottom:18px;
+  }
+  .consent input[type="checkbox"]{
+    width:20px; height:20px; margin:2px 0 0; flex:0 0 auto; accent-color:var(--accent); cursor:pointer;
+  }
+  .consent label{font-size:16px; line-height:1.7; color:var(--ink-soft); cursor:pointer;}
+  .consent a{color:var(--accent); font-weight:700;}
+  .form-note{font-size:16px; color:var(--slate); margin-top:14px; line-height:1.7;}
+  .error{
+    display:none; font-size:16px; font-weight:700; color:#B23B3B;
+    background:#FBEDED; border:1px solid #F2D3D3; border-radius:10px;
+    padding:10px 13px; margin-bottom:16px;
+  }
+  .error.show{display:block;}
+
+  /* ---- 結果（名札）---- */
+  .result-intro{font-size:16px; color:var(--ink-soft); text-align:center; margin:2px 0 16px;}
+  .unlock-copy{font-size:16px; line-height:1.85; color:var(--ink-soft); margin:22px 0 18px; text-align:center;}
+  .unlock-copy strong{color:var(--ink); font-weight:700;}
+  .bm-form{ margin:0 auto 14px; }
+  .consent-note{ font-size:14px; line-height:1.7; color:var(--slate); text-align:center; margin:0 0 18px; }
+  .consent-note a{ color:var(--accent); font-weight:700; }
+  .reg-check{ display:flex; gap:10px; align-items:center; justify-content:center; font-size:14px; color:var(--ink-soft); margin:2px 0 14px; cursor:pointer; }
+  .reg-check input{ width:20px; height:20px; margin:0; accent-color:var(--accent); cursor:pointer; flex:0 0 auto; }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; box-shadow:none; }
+  .nameplate{
+    position:relative;
+    text-align:center;
+    background:linear-gradient(180deg,#FBFDFF, var(--accent-bg));
+    border:2px solid var(--accent);
+    border-radius:18px;
+    padding:26px 20px;
+    box-shadow:0 10px 30px rgba(29,109,173,.16);
+    animation:plate .6s cubic-bezier(.2,.8,.25,1) both;
+  }
+  @keyframes plate{from{opacity:0; transform:translateY(12px) scale(.97);} to{opacity:1; transform:none;}}
+  .nameplate-img{ display:block; width:100%; height:auto; border-radius:12px; margin:0 auto 14px; border:1px solid rgba(29,109,173,.12); background:#fff; }
+  .nameplate .of9{font-size:16px; font-weight:700; letter-spacing:.1em; color:var(--accent); margin-top:6px;}
+  .nameplate .risk-name{
+    font-size:34px; font-weight:900; line-height:1.35; color:var(--ink); margin:6px 0 2px;
+  }
+  .nameplate .risk-name .sfx{color:var(--accent);}
+  .result-block{margin-top:22px;}
+  .result-block h3{
+    font-size:16px; font-weight:700; letter-spacing:.06em; color:var(--accent);
+    margin:0 0 6px; display:flex; align-items:center; gap:7px;
+  }
+  .result-block h3 .h3-icon{ flex:0 0 auto; }
+  .result-block p{font-size:16px; line-height:1.85; color:var(--ink-soft); margin:0;}
+  /* キーフレーズ強調（青の太字） */
+  .result-block .hl{ font-weight:700; color:var(--accent); }
+  /* 「簡単な対処法」を薄い青のパネルにして“処方箋”として際立たせる */
+  .result-block--action{
+    margin-top:18px;
+    background:var(--accent-bg);
+    border:1px solid #D3E4F2;
+    border-radius:14px;
+    padding:16px 18px 17px;
+  }
+  .result-block--action h3{ margin-bottom:8px; }
+  .result-block--action p{ color:var(--ink); }
+  .draft-tag{
+    font-size:14px; font-weight:700; color:var(--slate);
+    border:1px solid var(--line-strong); border-radius:6px; padding:1px 6px; margin-left:6px;
+  }
+  .result-foot{
+    margin-top:24px; padding-top:18px; border-top:1px solid var(--line);
+    font-size:16px; color:var(--slate); line-height:1.7;
+  }
+  .result-cta{margin-top:18px; display:flex; flex-direction:column; gap:10px;}
+
+  /* 進捗の“紙のクセ”下部の署名 */
+  .footsign{
+    text-align:center; font-size:14px; color:var(--slate);
+    margin-top:auto; padding-top:26px;
+  }
+
+  @media (max-width:400px){
+    body,
+    .intro-eyebrow,
+    .masthead .kicker,
+    .masthead .book,
+    .chip,
+    .btn,
+    .btn-ghost,
+    .step-label,
+    .q-index,
+    .option,
+    .option .mark,
+    .back-btn,
+    .gate-eyebrow,
+    .gate-lead,
+    .field label,
+    .field input[type="email"],
+    .consent label,
+    .form-note,
+    .error,
+    .lead,
+    .note,
+    .footsign,
+    .result-intro,
+    .unlock-copy,
+    .result-block h3,
+    .result-foot,
+    .result-block p,
+    .nameplate .of9 {font-size:14px;}
+    .footsign,
+    .reg-check {
+    font-size: 12px;
+    }
+    h1{font-size:20px;}
+    .nameplate .risk-name{font-size:22px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .screen,.nameplate,.btn{animation:none !important; transition:none !important;}
+  }
+
+  /* iframe埋め込み時：画面いっぱいの高さ指定を解除して、中身の高さにフィットさせる */
+  .embedded .wrap{min-height:auto; padding-top:14px; padding-bottom:22px;}
+  .embedded .footsign{margin-top:22px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">読者特典・無料リスク診断</div>
+    <div class="book">『仕事のミスは、この思考で9割防げる』</div>
+  </header>
+
+  <!-- ============ テスト公開用パスワード（任意）============ -->
+  <section id="s-lock" class="screen">
+    <div class="card">
+      <span class="intro-eyebrow">関係者プレビュー</span>
+      <h1 style="font-size:22px;">このページは<br>準備中です</h1>
+      <p class="lead">閲覧用パスワードを入力してください。</p>
+      <div class="error" id="lockError">パスワードが違います。</div>
+      <form id="lockForm" novalidate style="margin-top:18px;">
+        <div class="field">
+          <label for="pw">パスワード</label>
+          <input type="password" id="pw" autocomplete="off" placeholder="パスワードを入力">
+        </div>
+        <button type="submit" class="btn btn-primary">開く</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ イントロ ============ -->
+  <section id="s-intro" class="screen active">
+    <div class="card">
+      <span class="intro-eyebrow">所要時間1分以内</span>
+      <h1>あなたの仕事のクセに、<br><span class="accent">名前</span>をつける。</h1>
+      <p class="lead">
+        いくつかの質問に答えると、「仕事に潜みやすいリスク」の中から、
+        いま自分に潜んでいるかもしれないものを1つお伝えします。
+      </p>
+      <p class="note">
+        本診断は医学的・心理学的な診断ではなく、楽しみながら自分の仕事のクセを振り返るための簡易コンテンツです。
+        結果は「○○リスクが潜んでいるかもしれない」という形でお伝えします。
+      </p>
+      <button class="btn btn-primary cta-start" id="startBtn">診断をはじめる</button>
+    </div>
+  </section>
+
+  <!-- ============ 質問 ============ -->
+  <section id="s-question" class="screen">
+    <div class="card">
+      <div class="progress">
+        <div class="steps" id="steps">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <span class="step-label" id="stepLabel">STEP 1 / 最大3</span>
+      </div>
+      <div class="q-index" id="qIndex">Q1</div>
+      <h2 class="q-text" id="qText"></h2>
+      <div class="options" id="options"></div>
+      <div class="back-row">
+        <button class="back-btn" id="backBtn">← 前の質問にもどる</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 結果（名前だけ表示 → メール入力 → 詳しい結果）============ -->
+  <section id="s-result" class="screen">
+    <div class="card">
+      <!-- ① 結果名（名札） -->
+      <p class="result-intro">あなたに潜んでいるかもしれないのは……</p>
+      <div class="nameplate">
+        <img class="nameplate-img" id="nameplateImg" alt="" src="">
+        <div class="risk-name" id="riskName"></div>
+      </div>
+
+      <!-- ② メール登録（ベンチマーク埋め込みフォーム）→ 登録後に「結果を見る」が出る -->
+      <div id="unlockArea">
+        <p class="unlock-copy">
+          診断が終わりました。あなたに潜んでいるリスクは何だったでしょうか？<br>
+          下記のフォームにメールアドレスをご登録いただくと、<strong>結果と対処法</strong>をご覧いただけます。
+        </p>
+
+        <!-- ベンチマーク：埋め込みフォーム（embed.jsが描画）。結果画面表示時に読み込みます。 -->
+        <div class="bm-form">
+          <div data-bme-form-id="iMLjjYBlRqjvovbo0n9B-"></div>
+        </div>
+
+        <p class="consent-note">
+          ご登録をもって、ヴェント湘南パートナーズ 伊豆原 孝からのメールマガジン配信に同意いただいたものとします。
+          配信は無料で、いつでも解除できます。<br>（<a href="#" id="privacyLink" target="_blank" rel="noopener">プライバシーポリシー</a>）
+        </p>
+
+        <!-- 別サイトのフォームのため登録完了を検知できない。自己申告チェックで結果ボタンを有効化。 -->
+        <label class="reg-check">
+          <input type="checkbox" id="regCheck">
+          <span>上のフォームでメールアドレスを登録しました</span>
+        </label>
+        <button type="button" class="btn btn-accent" id="revealBtn" disabled>結果と対処法を見る</button>
+      </div>
+
+      <!-- ③ 詳しい結果（送信後に表示） -->
+      <div id="detailArea" hidden>
+        <div class="result-block">
+          <h3><svg class="h3-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="16.5" x2="12.01" y2="16.5"/></svg>どんなリスク？</h3>
+          <p id="riskDetail"></p>
+        </div>
+        <div class="result-block result-block--action">
+          <h3><svg class="h3-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.7 11.8c.6.4.9 1.1.9 1.8v.4h5.6v-.4c0-.7.3-1.4.9-1.8A6.5 6.5 0 0 0 12 2.5Z"/></svg>簡単な対処法</h3>
+          <p id="riskPoint"></p>
+        </div>
+
+        <p class="result-foot">
+          これはあくまで「潜んでいるかもしれない」傾向です。名前をつけて眺めてみると、
+          漠然とした違和感を具体的に捉えやすくなります。
+        </p>
+
+        <div class="result-cta">
+          <button class="btn btn-ghost" id="retryBtn">もう一度診断する</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footsign">© 『仕事のミスは、この思考で9割防げる』読者特典</div>
+</div>
+
+<script>
+/* =====================================================================
+   ▼ 設定（Uni／伊豆原さん用）
+   =====================================================================
+   ■ メール取得について
+     読者のメールアドレスは、結果画面に設置したベンチマークの「埋め込みフォーム」
+     （embed.js／data-bme-form-id）で受け取ります。フォームを差し替える場合は、
+     結果画面（unlockArea 内）の <div data-bme-form-id="..."> のIDを、
+     新しい埋め込みコードのIDに置き換えてください。
+   ===================================================================== */
+const CONFIG = {
+  PRIVACY_URL: "https://vento-sp.com/privacy-policy/",  // プライバシーポリシーURL
+
+  /* ★テスト公開用の“目隠し”パスワード（任意）
+     例）PREVIEW_PASSWORD: "vento2408" のように入れると、入力しないと中身が見えなくなります。
+     空 "" のままなら、パスワード画面は出ません。
+     ※簡易的なカーテンです（ソースを見れば突破可能）。本番公開の前に必ず "" に戻してください。 */
+  PREVIEW_PASSWORD: ""
+};
+
+/* ===================== 診断ロジック（PDFのツリー） ===================== */
+const RESULTS = {
+  kako: {
+    name:"過去の栄光",
+    detail:"過去にうまくいった経験があるほど、「このやり方なら大丈夫」と考え、環境が変わっても同じやり方を続けてしまうリスクです。成功体験は大切な財産ですが、それが大きいほど手放すのも難しくなります。「以前うまくいった」と「今もうまくいく」は、必ずしも同じではありません。",
+    point:"大切なのは、<b class='hl'>自己研鑽によって自分自身の価値を更新し続けること</b>です。今持っているスキルに安住せず、スキルを磨き、新しい領域にも果敢に挑戦する。過去の成功を捨てるのではなく、そこに新しい経験や能力を加え、自分自身をアップデートし続けましょう。"
+  },
+  todai: {
+    name:"灯台下暗し",
+    detail:"自分がよく知っている仕事や専門領域ほど、「自分は分かっている」という思い込みが生まれ、かえって足元の問題が見えなくなるリスクです。経験や専門性があることは強みですが、それゆえに「自分たちは大丈夫」という前提を疑いにくくなることがあります。",
+    point:"まず、<b class='hl'>「自分は見えていないかもしれない」ことを前提にする</b>ことです。そのうえで、その分野をよく知らない人にあえて説明し、意見を聞いてみましょう。「なぜそうするの？」という門外漢の素朴な疑問や違和感の中に、自分では見えなかったリスクの芽が隠れていることがあります。"
+  },
+  yude: {
+    name:"ゆでガエル",
+    detail:"大きな変化には気づけても、少しずつ進む変化には気づかず、「まだ大丈夫」と対応が遅れてしまうリスクです。特に、仕事が順調だったり居心地のよい環境にいたりすると、危機感は薄れます。問題が起きていないことが、問題がない証拠とは限りません。",
+    point:"本書で示している答えはシンプルです。<b class='hl'>自ら環境を変えること</b>。ずっと同じ「鍋」の中にいては、自分がゆでガエルになっていることには気づけません。新しい仕事、新しい学び、新しい人との出会いなど、あえて今までと違う環境に身を置き、自分自身に変化を起こしてみましょう。"
+  },
+  tako: {
+    name:"タコツボ",
+    detail:"自分の担当領域や上司という「ツボ」の中だけで考え、組織全体の視点を失ってしまうリスクです。自分の部署では正しい判断でも、他部署や会社全体から見れば最善とは限りません。自分の仕事に一生懸命になるほど、知らないうちに視野が狭くなることがあります。",
+    point:"まず、自分自身が「タコツボ」の中だけで考えていないかを疑いましょう。もし上司自身が「タコ」になっているなら、<b class='hl'>タコツボの外にいる「スポンサー」の力を借りる</b>ことも有効です。そのためにも、自分が何を実現したいのかという「願望」を明確にし、ツボの外にいる人を巻き込んでいきましょう。"
+  },
+  yokare: {
+    name:"よかれと思って",
+    detail:"「お客様のため」「会社のため」という善意が強いあまり、自分なりの正しさを優先し、一線を越えてしまうリスクです。悪意がないからこそ、自分の行動を正当化しやすいのが怖いところ。「よかれと思って」は、ときとしてルールを破る免罪符になってしまいます。",
+    point:"必要なのは、<b class='hl'>自分の「正しさ」を疑う視点</b>です。「これは本当に相手への優しさなのか？」「自分が手間やストレスから逃げたいだけではないか？」「他の人が同じことをしても受け入れられるか？」と問い直してみましょう。ルールは自分を縛るものではなく、自分を守る「防弾チョッキ」と考えることが大切です。"
+  },
+  yatteru: {
+    name:"やってるふり",
+    detail:"目標数字や形式をクリアすることに夢中になり、本来の目的やその裏側にある実態を見失ってしまうリスクです。数字だけを見ると「できている」。けれど、実態を見ると何も改善していない。そんな「やっているように見える状態」が組織の問題を覆い隠します。",
+    point:"大切なのは、<b class='hl'>目に見える「数字」だけでなく、その裏側にある「実態」に目を向けること</b>です。「実は、やってるふりになってない？」「その数字、本当に意味がある？」と問いかけてみましょう。数字を目的にしてしまった瞬間、組織は静かに本質を失い始めます。"
+  },
+  koe: {
+    name:"声の大きい人優先",
+    detail:"「ちょっと違うのでは？」と感じていても発言せず、結果として、強く主張する人の意見がそのまま組織の意思になってしまうリスクです。反対意見が出ないからといって、全員が賛成しているとは限りません。沈黙は、賛成ではないのです。",
+    point:"大切なのは、<b class='hl'>自分の中に生まれた違和感を、沈黙させないこと</b>です。声の大きい人がいること自体が問題なのではありません。その意見に対して、別の視点や異論が提示されないことが問題です。「それを言うか、言わないか」にも責任があると考え、小さな違和感こそ言葉にしてみましょう。"
+  },
+  minna: {
+    name:"みんなで渡れば",
+    detail:"「みんながやっているから大丈夫」という安心感から、自分自身で正しいかどうかを判断しなくなるリスクです。最初は感じていた違和感も、周囲が同じ行動を続けていると次第に薄れていきます。多数派であることと、正しいことは同じではありません。",
+    point:"カギは、<b class='hl'>新しい環境に入って最初の3か月に感じた違和感を、必ず外に出すこと</b>です。まず先輩や上司に質問する。それでも解消しなければ別の部署に相談する。必要なら内部通報の仕組みも使う。正しいかどうかを自分だけで決めるのではなく、違和感が消えてしまう前に外へ出しましょう。"
+  },
+  ikitsuka: {
+    name:"いつかやろう",
+    detail:"気になっている問題があっても、「今すぐ困るわけではない」「そのうちやろう」と先送りしてしまうリスクです。今日やらなくても何も起きないため、つい後回しになります。しかし、その間にも問題は静かに大きくなり、気づいたときには手遅れになることがあります。",
+    point:"「いつまでにやるか」を決めるだけではなく、その期限を<b class='hl'>「誰かとの約束」</b>にしましょう。上司に「○日までに対応します」と伝える、関係者と期限を共有する、会議でコミットする。人は自分との約束は破っても、他人との約束は守ろうとします。気になったことを、自分の管理下に置き続ける仕組みをつくりましょう。"
+  }
+};
+
+const TREE = {
+  q1:{ step:1, index:"Q1",
+    q:"仕事が思うように進まないとき、あなたが取りがちな行動に一番近いのは？",
+    options:[
+      { label:"とにかく、いまやっている仕事に注力する", next:"q2a" },
+      { label:"これまでの経験をもとに、自分で考えて何とかする", next:"q2b" },
+      { label:"上司や周囲の人の意見に従う", next:"q2c" }
+    ]},
+  q2a:{ step:2, index:"Q2",
+    q:"仕事が立て込んできたとき、ついやってしまいそうなのはどちら？",
+    options:[
+      { label:"気になっている仕事でも、「今すぐ困るわけではないから」と後回しにする", result:"ikitsuka" },
+      { label:"とにかく目の前の成果を出そうとして、多少無理をしてでも仕事を進める", next:"q3a" }
+    ]},
+  q3a:{ step:3, index:"Q3",
+    q:"成果を出すために、ついやってしまいそうなのはどちら？",
+    options:[
+      { label:"相手や会社のためになると思えば、「このくらいなら」とルールを自分なりに解釈してしまう", result:"yokare" },
+      { label:"求められた数字を達成するためなら、「結果が出ればいい」と中身ややり方を二の次にしてしまう", result:"yatteru" }
+    ]},
+  q2b:{ step:2, index:"Q2",
+    q:"仕事を取り巻く状況が以前とは少し変わってきたと感じたとき、ついやってしまいそうなのはどちら？",
+    options:[
+      { label:"「これまで何度もうまくいってきたのだから」と、実績のあるやり方を続ける", result:"kako" },
+      { label:"「まだ大きな問題にはなっていないから」と、ひとまず今までどおり続ける", next:"q3b" }
+    ]},
+  q3b:{ step:3, index:"Q3",
+    q:"仕事をしていて、つい陥ってしまいそうなのはどちら？",
+    options:[
+      { label:"慣れている仕事ほど、「だいたい分かっているから」と、自分の判断だけで進めてしまう", result:"todai" },
+      { label:"大きな問題が起きていなければ、「今のところ大丈夫だろう」と、そのまま仕事を続けてしまう", result:"yude" }
+    ]},
+  q2c:{ step:2, index:"Q2",
+    q:"仕事の進め方に「これでいいのかな？」と迷ったとき、安心材料になりやすいのはどちら？",
+    options:[
+      { label:"周りの人たちも同じようにやっていること", result:"minna" },
+      { label:"上司や影響力のある人も、そのやり方を認めていること", next:"q3c" }
+    ]},
+  q3c:{ step:3, index:"Q3",
+    q:"自分の考えと周囲の意見が違ったとき、ついやってしまいそうなのはどちら？",
+    options:[
+      { label:"上司の意向を優先するあまり、他部署や会社全体から見てどうなのかまで考えなくなる", result:"tako" },
+      { label:"強く主張する人がいると、違和感があっても反論せず、その人の意見に任せてしまう", result:"koe" }
+    ]}
+};
+
+/* ===================== 画面制御 ===================== */
+const screens = {
+  lock:document.getElementById("s-lock"),
+  intro:document.getElementById("s-intro"),
+  question:document.getElementById("s-question"),
+  result:document.getElementById("s-result")
+};
+function show(name){
+  Object.values(screens).forEach(s=>s.classList.remove("active"));
+  screens[name].classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+  postHeight(); // 埋め込み時：親フレームに高さを通知
+  postHeightSoon();
+}
+
+/* iframe埋め込み時に、中身の高さを親ページへ伝える（自動リサイズ用） */
+const IS_EMBEDDED = window.parent !== window;
+function postHeight(){
+  if(!IS_EMBEDDED) return;
+  const h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+  window.parent.postMessage({ type:"riskcheck-height", height:h }, "*");
+}
+// アニメーションやフォント読み込みで高さが変わるので、少し遅らせて数回通知
+function postHeightSoon(){ [60,250,500,750].forEach(t=>setTimeout(postHeight, t)); }
+
+let historyStack = [];   // 進んだノードキー
+let pendingResult = null; // メール取得後に表示する結果キー
+
+const $ = id=>document.getElementById(id);
+
+function renderQuestion(key){
+  const node = TREE[key];
+  // 進捗ドット
+  const dots = $("steps").children;
+  for(let i=0;i<dots.length;i++){ dots[i].classList.toggle("on", i < node.step); }
+  $("stepLabel").textContent = `STEP ${node.step} / 最大3`;
+  $("qIndex").textContent = node.index;
+  $("qText").textContent = node.q;
+
+  const box = $("options");
+  box.innerHTML = "";
+  const marks = ["A","B","C"];
+  node.options.forEach((opt,i)=>{
+    const b = document.createElement("button");
+    b.className = "option";
+    b.type = "button";
+    b.innerHTML = `<span class="mark">${marks[i]}</span>${opt.label}`;
+    b.addEventListener("click", ()=>choose(opt));
+    box.appendChild(b);
+  });
+  $("backBtn").style.visibility = historyStack.length > 1 ? "visible" : "hidden";
+  show("question");
+}
+
+function choose(opt){
+  if(opt.result){
+    pendingResult = opt.result;
+    renderResult(pendingResult);   // 結果名を表示（詳細はメール送信後に開く）
+  } else if(opt.next){
+    historyStack.push(opt.next);
+    renderQuestion(opt.next);
+  }
+}
+
+$("startBtn").addEventListener("click", ()=>{
+  historyStack = ["q1"];
+  pendingResult = null;
+  renderQuestion("q1");
+});
+
+$("backBtn").addEventListener("click", ()=>{
+  if(historyStack.length > 1){
+    historyStack.pop();
+    renderQuestion(historyStack[historyStack.length-1]);
+  }
+});
+
+$("retryBtn").addEventListener("click", ()=>{
+  historyStack = [];
+  pendingResult = null;
+  // 状態をリセット（メール登録を再表示・詳細を隠す・チェックと結果ボタンを戻す）
+  $("detailArea").hidden = true;
+  $("unlockArea").hidden = false;
+  $("regCheck").checked = false;
+  $("revealBtn").disabled = true;
+  show("intro");
+});
+
+/* ===================== 「結果と対処法を見る」→ 詳しい結果を表示 ===================== */
+$("revealBtn").addEventListener("click", function(){
+  $("unlockArea").hidden = true;
+  $("detailArea").hidden = false;
+  postHeightSoon();
+  $("detailArea").scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+
+/* ベンチマークの「登録する」を押すまで、結果ボタンは出さない（＝登録しないと結果に進めない）。
+   フォームは別サイトのiframeで中身を検知できないため、
+   「登録しました」チェックで結果ボタンを有効化する。 */
+document.getElementById("regCheck").addEventListener("change", function(){
+  $("revealBtn").disabled = !this.checked;
+  if(this.checked){ postHeightSoon(); }
+});
+
+/* ベンチマークの埋め込みフォーム（embed.js）を、結果画面表示時に一度だけ読み込む */
+let bmLoaded = false;
+function loadBenchmarkForm(){
+  if(bmLoaded) return;
+  bmLoaded = true;
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://forms.jp.benchmarksend.com/assets/embed.js";
+  document.body.appendChild(s);
+}
+
+/* ===================== 結果名の表示（詳細は登録後にボタンで開く） ===================== */
+function renderResult(key){
+  const r = RESULTS[key];
+  try{ sessionStorage.setItem("rc_result", key); }catch(e){}  // リダイレクトから戻ったとき用に保存
+  $("nameplateImg").src = "img/" + key + ".jpg";
+  $("nameplateImg").alt = r.name + "リスクのイメージ";
+  $("riskName").innerHTML = `${r.name}<span class="sfx">リスク！</span>`;
+  $("riskDetail").textContent = r.detail;
+  $("riskPoint").innerHTML = r.point;
+  // メール登録を表示・詳細を隠し、チェックと結果ボタンをリセット
+  $("detailArea").hidden = true;
+  $("unlockArea").hidden = false;
+  $("regCheck").checked = false;
+  $("revealBtn").disabled = true;
+  show("result");
+  loadBenchmarkForm();   // フォームを描画（表示中の要素に対して読み込むので確実）
+}
+
+/* ===================== テスト公開用パスワード ===================== */
+document.getElementById("lockForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const ok = document.getElementById("pw").value === CONFIG.PREVIEW_PASSWORD;
+  if(ok){ show("intro"); }
+  else {
+    document.getElementById("lockError").classList.add("show");
+    document.getElementById("pw").value = "";
+    document.getElementById("pw").focus();
+  }
+});
+
+/* ===================== リンク設定の反映＆起動 ===================== */
+document.getElementById("privacyLink").href = CONFIG.PRIVACY_URL || "#";
+document.getElementById("nameplateImg").addEventListener("load", ()=>{ postHeight(); });
+
+// 埋め込み時のレイアウト調整と高さ通知
+if(IS_EMBEDDED){
+  document.body.classList.add("embedded");
+  window.addEventListener("resize", postHeight);
+  window.addEventListener("load", postHeightSoon);
+  // フォームの非同期描画や詳細の開閉で高さが変わるのを検知して追従
+  if('ResizeObserver' in window){
+    new ResizeObserver(()=>postHeight()).observe(document.body);
+  }
+}
+
+/* 登録完了後のリダイレクトで ?done=1 を付けて戻ってきたら、
+   保存しておいたリスクの結果を（登録済みとみなして）そのまま表示する。 */
+function checkRedirectReturn(){
+  try{
+    if(new URLSearchParams(location.search).get("done") === "1"){
+      const key = sessionStorage.getItem("rc_result");
+      if(key && RESULTS[key]){
+        renderResult(key);
+        $("unlockArea").hidden = true;   // 登録エリアは飛ばして
+        $("detailArea").hidden = false;  // 結果と対処法を直接表示
+        postHeightSoon();
+        return true;
+      }
+    }
+  }catch(e){}
+  return false;
+}
+
+// パスワードが設定されていれば最初にロック画面を表示
+if(CONFIG.PREVIEW_PASSWORD){ show("lock"); }
+else if(checkRedirectReturn()){ /* リダイレクトから戻り→結果表示済み */ }
+else { show("intro"); }
+postHeightSoon();
+</script>
+</body>
+</html>
