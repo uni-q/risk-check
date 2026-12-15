@@ -395,7 +395,7 @@
     </div>
   </section>
 
-  <!-- ============ 結果（名前だけ表示 → メール入力 → 詳しい結果）============ -->
+  <!-- ============ 結果（名前 → 詳しい結果と対処法）============ -->
   <section id="s-result" class="screen">
     <div class="card">
       <!-- ① 結果名（名札） -->
@@ -405,33 +405,8 @@
         <div class="risk-name" id="riskName"></div>
       </div>
 
-      <!-- ② メール登録（ベンチマーク埋め込みフォーム）→ 登録後に「結果を見る」が出る -->
-      <div id="unlockArea">
-        <p class="unlock-copy">
-          診断が終わりました。あなたに潜んでいるリスクは何だったでしょうか？<br>
-          下記のフォームにメールアドレスをご登録いただくと、<strong>結果と対処法</strong>をご覧いただけます。
-        </p>
-
-        <!-- ベンチマーク：埋め込みフォーム（embed.jsが描画）。結果画面表示時に読み込みます。 -->
-        <div class="bm-form">
-          <div data-bme-form-id="iMLjjYBlRqjvovbo0n9B-"></div>
-        </div>
-
-        <p class="consent-note">
-          ご登録をもって、ヴェント湘南パートナーズ 伊豆原 孝からのメールマガジン配信に同意いただいたものとします。
-          配信は無料で、いつでも解除できます。<br>（<a href="#" id="privacyLink" target="_blank" rel="noopener">プライバシーポリシー</a>）
-        </p>
-
-        <!-- 別サイトのフォームのため登録完了を検知できない。自己申告チェックで結果ボタンを有効化。 -->
-        <label class="reg-check">
-          <input type="checkbox" id="regCheck">
-          <span>上のフォームでメールアドレスを登録しました</span>
-        </label>
-        <button type="button" class="btn btn-accent" id="revealBtn" disabled>結果と対処法を見る</button>
-      </div>
-
-      <!-- ③ 詳しい結果（送信後に表示） -->
-      <div id="detailArea" hidden>
+      <!-- ② 詳しい結果（すぐに表示） -->
+      <div id="detailArea">
         <div class="result-block">
           <h3><svg class="h3-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="16.5" x2="12.01" y2="16.5"/></svg>どんなリスク？</h3>
           <p id="riskDetail"></p>
@@ -460,11 +435,7 @@
 /* =====================================================================
    ▼ 設定（Uni／伊豆原さん用）
    =====================================================================
-   ■ メール取得について
-     読者のメールアドレスは、結果画面に設置したベンチマークの「埋め込みフォーム」
-     （embed.js／data-bme-form-id）で受け取ります。フォームを差し替える場合は、
-     結果画面（unlockArea 内）の <div data-bme-form-id="..."> のIDを、
-     新しい埋め込みコードのIDに置き換えてください。
+   ■ 講演会用：メール登録なしで、結果と対処法をすぐに表示する版（2026-12-15）
    ===================================================================== */
 const CONFIG = {
   PRIVACY_URL: "https://vento-sp.com/privacy-policy/",  // プライバシーポリシーURL
@@ -628,7 +599,7 @@ function renderQuestion(key){
 function choose(opt){
   if(opt.result){
     pendingResult = opt.result;
-    renderResult(pendingResult);   // 結果名を表示（詳細はメール送信後に開く）
+    renderResult(pendingResult);   // 結果名・詳細・対処法を表示
   } else if(opt.next){
     historyStack.push(opt.next);
     renderQuestion(opt.next);
@@ -651,40 +622,8 @@ $("backBtn").addEventListener("click", ()=>{
 $("retryBtn").addEventListener("click", ()=>{
   historyStack = [];
   pendingResult = null;
-  // 状態をリセット（メール登録を再表示・詳細を隠す・チェックと結果ボタンを戻す）
-  $("detailArea").hidden = true;
-  $("unlockArea").hidden = false;
-  $("regCheck").checked = false;
-  $("revealBtn").disabled = true;
   show("intro");
 });
-
-/* ===================== 「結果と対処法を見る」→ 詳しい結果を表示 ===================== */
-$("revealBtn").addEventListener("click", function(){
-  $("unlockArea").hidden = true;
-  $("detailArea").hidden = false;
-  postHeightSoon();
-  $("detailArea").scrollIntoView({behavior:"smooth", block:"nearest"});
-});
-
-/* ベンチマークの「登録する」を押すまで、結果ボタンは出さない（＝登録しないと結果に進めない）。
-   フォームは別サイトのiframeで中身を検知できないため、
-   「登録しました」チェックで結果ボタンを有効化する。 */
-document.getElementById("regCheck").addEventListener("change", function(){
-  $("revealBtn").disabled = !this.checked;
-  if(this.checked){ postHeightSoon(); }
-});
-
-/* ベンチマークの埋め込みフォーム（embed.js）を、結果画面表示時に一度だけ読み込む */
-let bmLoaded = false;
-function loadBenchmarkForm(){
-  if(bmLoaded) return;
-  bmLoaded = true;
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = "https://forms.jp.benchmarksend.com/assets/embed.js";
-  document.body.appendChild(s);
-}
 
 /* ===================== 結果名の表示（詳細は登録後にボタンで開く） ===================== */
 function renderResult(key){
@@ -695,13 +634,7 @@ function renderResult(key){
   $("riskName").innerHTML = `${r.name}<span class="sfx">リスク！</span>`;
   $("riskDetail").textContent = r.detail;
   $("riskPoint").innerHTML = r.point;
-  // メール登録を表示・詳細を隠し、チェックと結果ボタンをリセット
-  $("detailArea").hidden = true;
-  $("unlockArea").hidden = false;
-  $("regCheck").checked = false;
-  $("revealBtn").disabled = true;
   show("result");
-  loadBenchmarkForm();   // フォームを描画（表示中の要素に対して読み込むので確実）
 }
 
 /* ===================== テスト公開用パスワード ===================== */
@@ -717,7 +650,6 @@ document.getElementById("lockForm").addEventListener("submit", function(e){
 });
 
 /* ===================== リンク設定の反映＆起動 ===================== */
-document.getElementById("privacyLink").href = CONFIG.PRIVACY_URL || "#";
 document.getElementById("nameplateImg").addEventListener("load", ()=>{ postHeight(); });
 
 // 埋め込み時のレイアウト調整と高さ通知
@@ -739,8 +671,6 @@ function checkRedirectReturn(){
       const key = sessionStorage.getItem("rc_result");
       if(key && RESULTS[key]){
         renderResult(key);
-        $("unlockArea").hidden = true;   // 登録エリアは飛ばして
-        $("detailArea").hidden = false;  // 結果と対処法を直接表示
         postHeightSoon();
         return true;
       }
